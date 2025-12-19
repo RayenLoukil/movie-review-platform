@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Page Title</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel='stylesheet' type='text/css' media='screen' href='mesStyles.css'>
+</head>
+<body onload="genererCaptcha()">
+    <form action="evaluation.php" method="post" onsubmit="return verif()">
+        <fieldset>
+            <legend>Membre</legend>
+            Email: <input type="text" name="em" id="em" required> Mot de passe: <input type="password" name="mdp" id="mdp" required>
+        </fieldset>
+
+        <fieldset>
+            <legend>Film</legend>
+            Film: <select name="sl" id="sl">
+                    <option value="">choisir un film</option>
+                    <option value="1">No other Land</option>
+                    <option value="2">Freres du desert</option>
+                    <option value="3">Sahbek Rajel</option>
+            </select>
+
+            Note: Scenario <input type="number" min="0" max="5" name="nsc" id="nsc" required> Image <input type="number" name="nim" id="nim" required> Son  <input type="number" name="nson" id="nson" required> <br>  
+            <input type="checkbox" checked name="mess" id="mess"> Le film transmet-il un message ou une reflexion interessante?
+
+        </fieldset>
+
+        <fieldset>
+    <legend>Captcha</legend>
+    Nombre de lettres majuscules dans cette chaine <span id="sp"></span>
+    <input type="text" name="cap" id="cap" required> <br>
+    <input type="submit" value="Evaluer">
+    <input type="reset" value="Annuler">
+</fieldset> 
+
+
+    <script src='controles.js'></script>
+</body>
+</html>
